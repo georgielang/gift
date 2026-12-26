@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#440e20">
+<meta name="theme-color" content="#280046">
 <title>A little surprise for you ♡</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 43%,#832b40,#500f23 65%,#320918);color:#fff1dd;text-align:center;font:17px Georgia,serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 43%,#6F00C4,#380066 64%,#18002e);color:#fff1dd;text-align:center;font:17px Georgia,serif}
 main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 0;overflow:hidden;position:relative}
 button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;text-decoration:none}
 button:focus-visible,a:focus-visible{outline:3px solid #f4b563;outline-offset:5px}
@@ -16,28 +16,24 @@ section{width:min(88vw,420px);position:relative;animation:appear .65s ease both}
 small,.label{font:600 11px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
 small{color:#f9cf95}
 h1{font-size:clamp(43px,11vw,65px);font-weight:400;letter-spacing:-2px;margin:16px 0 0;line-height:1.05}
-#letter{display:block;width:100%;margin:48px auto 38px;position:relative;perspective:900px;filter:drop-shadow(0 20px 20px #21041185);transition:transform .6s}
+#letter{display:block;width:100%;margin:48px auto 38px;position:relative;perspective:900px;filter:drop-shadow(0 20px 20px #16002b85);transition:transform .6s}
 #letter:hover{transform:translateY(-5px)}
 svg{display:block;width:100%}
 #lid{position:absolute;inset:0;transform-origin:50% 1%;transition:transform .7s,opacity .25s .42s}
 .open #lid{transform:rotateX(174deg);opacity:0}
 .open{opacity:0;transition:opacity .35s .5s}
-#hint{font-style:italic;font-size:20px}
 #sky{position:absolute;inset:0;pointer-events:none}
 .star{position:absolute;color:#ffda95;animation:twinkle 3s infinite alternate;pointer-events:none}
 @keyframes twinkle{from{opacity:.2}to{opacity:.95}}
-#ticket{background:#fff4e2;color:#721d34;padding:12px;border-radius:20px;box-shadow:0 18px 44px #20001155}
+#ticket{background:#fff4e2;color:#421265;padding:12px;border-radius:20px;box-shadow:0 18px 44px #19002866}
 .frame{border:1px solid #c99968;border-radius:12px;padding:28px 12px 22px}
 h2{font-size:clamp(32px,8vw,43px);font-weight:400;letter-spacing:-1px;margin:12px 0 20px}
-#prize{position:relative;border-radius:12px;overflow:hidden;background:#771d36;color:#ffebc6;min-height:188px;display:grid;align-content:center;padding:14px 4px}
+#prize{position:relative;border-radius:12px;overflow:hidden;background:#52008e;color:#ffebc6;min-height:188px;display:grid;align-content:center;padding:14px 4px}
 #amount{font-size:65px;line-height:1.05}
 #trip{font-size:25px;font-style:italic;margin:4px 0 12px}
 canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;transition:opacity .55s}
 p{line-height:1.45;margin:19px auto 0;max-width:290px}
 #signature{font-style:italic;font-size:23px}
-#skip,#replay{font:14px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;margin:24px 0 4px}
-#save{display:inline-block;margin:22px 0 0;padding:14px 28px;background:#fff0d6;color:#61162c;border-radius:40px;font:600 15px Arial,sans-serif}
-#replay{display:block;margin:18px auto 0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -72,7 +68,6 @@ p{line-height:1.45;margin:19px auto 0;max-width:290px}
 <path fill="#f7c782" d="M0 18C-38 -6 -12 -26 0 -11C12 -26 38 -6 0 18"/>
 </g></svg>
 </button>
-<button id="hint">Tap the seal to open</button>
 </section>
 <section hidden id="gift">
 <div id="ticket"><div class="frame">
@@ -80,13 +75,11 @@ p{line-height:1.45;margin:19px auto 0;max-width:290px}
 <h2 id="recipient"></h2>
 <div id="prize">
 <div id="details" aria-hidden="true"><div id="amount"></div><div id="trip">Shopping spree</div><div class="label" id="place"></div></div>
-<canvas id="foil" aria-hidden="true"></canvas>
+<canvas id="foil" tabindex="0" role="button" aria-label="Scratch here to reveal your gift"></canvas>
 </div>
 <p id="instructions">Scratch the gold panel to reveal your gift.</p>
 <div id="note" hidden><p id="message"></p><p id="signature"></p></div>
 </div></div>
-<button id="skip">Reveal without scratching</button>
-<div hidden id="actions"><a id="save" download="my-voucher.png">Save voucher</a><button id="replay">Open again</button></div>
 </section>
 </main>
 <script>
@@ -127,10 +120,10 @@ function openLetter(){
  ctx.fillStyle='#672338';ctx.textAlign='center';ctx.font='58px Georgia';ctx.fillText('♡',w/2,h/2-10);
  ctx.font='italic 42px Georgia';ctx.fillText('Scratch here',w/2,h/2+52);
  ctx.globalCompositeOperation='destination-out';
- el('skip').focus({preventScroll:true});
+ foil.focus({preventScroll:true});
  },reduced?0:850);
 }
-el('letter').onclick=el('hint').onclick=openLetter;
+el('letter').onclick=openLetter;
 function scratch(e){
  const b=foil.getBoundingClientRect(), x=(e.clientX-b.left)*foil.width/b.width,y=(e.clientY-b.top)*foil.height/b.height;
  ctx.lineWidth=94;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...(last||[x,y]));ctx.lineTo(x,y);ctx.stroke();last=[x,y];
@@ -142,42 +135,21 @@ function scratch(e){
 foil.onpointerdown=e=>{if(!done&&e.isPrimary){foil.setPointerCapture(e.pointerId);scratch(e)}};
 foil.onpointermove=e=>{if(last&&!done&&e.isPrimary)scratch(e)};
 foil.onlostpointercapture=()=>last=null;
-el('skip').onclick=reveal;
 function reveal(){
  if(done)return;
- done=true;foil.style.opacity=0;foil.style.pointerEvents='none';
- el('instructions').hidden=el('skip').hidden=true;
+ done=true;foil.tabIndex=-1;foil.setAttribute('aria-hidden','true');foil.style.opacity=0;foil.style.pointerEvents='none';
+ el('instructions').hidden=true;
  el('details').removeAttribute('aria-hidden');
- el('note').hidden=el('actions').hidden=false;
- el('save').href=makeImage();
+ el('note').hidden=false;
  el('gift').setAttribute('aria-label',gift.amount+' shopping spree in '+gift.place);
  el('gift').tabIndex=-1;el('gift').focus({preventScroll:true});el('gift').style.outline='none';
  if(!reduced && Element.prototype.animate)for(let i=0;i<65;i++){
- const bit=document.createElement('span');bit.style.cssText='position:fixed;pointer-events:none;top:-20px;left:'+Math.random()*100+'%;width:8px;height:14px;background:'+['#ffc775','#ef899e','#ffedcd'][i%3];
+ const bit=document.createElement('span');bit.style.cssText='position:fixed;pointer-events:none;top:-20px;left:'+Math.random()*100+'%;width:8px;height:14px;background:'+['#ffc775','#c292ff','#ffedcd'][i%3];
  document.body.append(bit);
  bit.animate([{transform:'none'},{transform:'translate(45px,110vh) rotate(720deg)'}],{duration:1800+Math.random()*1400,delay:Math.random()*450}).onfinish=()=>bit.remove();
  }
 }
-el('replay').onclick=()=>location.reload();
-function makeImage(){
- const c=document.createElement('canvas');c.width=1080;c.height=1440;
- const pen=c.getContext('2d');pen.fillStyle='#64152b';pen.fillRect(0,0,1080,1440);
- pen.strokeStyle='#f0be80';pen.lineWidth=3;pen.strokeRect(44,44,992,1352);pen.strokeRect(56,56,968,1328);
- pen.textAlign='center';
- function line(s,y,font,color='#fff1dc'){pen.font=font;pen.fillStyle=color;pen.fillText(s,540,y,900)}
- line('✦   G I F T   V O U C H E R   ✦',190,'36px Arial','#f0be80');
- line('For '+gift.name,355,'italic 88px Georgia');
- line(gift.amount,630,'240px Georgia','#f0be80');
- line('Shopping spree',750,'italic 96px Georgia');
- line(gift.place,842,'50px Georgia');
- pen.font='44px Georgia';let row='',y=995;
- for(const word of gift.message.split(' ')){
- if(pen.measureText(row+word).width>850){line(row,y,'44px Georgia');y+=58;row=''}
- row+=word+' ';
- }
- line(row,y,'44px Georgia');line(gift.signature,1310,'italic 60px Georgia','#f0be80');
- return c.toDataURL();
-}
+foil.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
 </script>
 </body>
 </html>
